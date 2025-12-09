@@ -1,3 +1,43 @@
-.zig-cache/
-zig-out/
+# Compiled objects and libs
 *.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+
+# Binaries
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+
+# Build directories
+build/
+bin/
+lib/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Makefile
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Debug/profiling
+*.gcno
+*.gcda
+*.gcov
+*.prof
+*.profraw
+*.core
+
+# Crash/stack traces
+*.stackdump

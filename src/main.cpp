@@ -11,7 +11,7 @@
 using namespace std;
 
 int main() {
-    int port = 8080;
+    const int port = 8080;
 
     // Create TCP socket
     int sock = socket(AF_INET, SOCK_STREAM, 0);
@@ -33,6 +33,14 @@ int main() {
         return perror("listen"), 1;
     }
     cout << "Listening on " << port << "\n";
+
+    const string reply =
+        "HTTP/1.1 200 OK\r\n"
+        "Content-Type: text/plain\r\n"
+        "Content-Length: 12\r\n"
+        "Connection: close\r\n"
+        "\r\n"
+        "Hello World!";
 
     while (true) {
         sockaddr_in client{};
@@ -125,15 +133,7 @@ int main() {
         }
         request.setBody(body);
 
-        // Build and send a simple response
-        const string reply =
-            "HTTP/1.1 200 OK\r\n"
-            "Content-Type: text/plain\r\n"
-            "Content-Length: 12\r\n"
-            "Connection: close\r\n"
-            "\r\n"
-            "Hello World!";
-
+        // Build and send a simple response (send loop handles short writes)
         size_t sent = 0;
         while (sent < reply.size()) {
             ssize_t wrote = send(conn, reply.data() + sent, reply.size() - sent, 0);
